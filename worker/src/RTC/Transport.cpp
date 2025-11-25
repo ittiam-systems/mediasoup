@@ -26,6 +26,7 @@
 #include <libwebrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h> // webrtc::RtpPacketSendInfo
 #include <iterator>                                              // std::ostream_iterator
 #include <map>                                                   // std::multimap
+#include <iostream>
 
 namespace RTC
 {
@@ -2450,6 +2451,8 @@ namespace RTC
 
 	inline void Transport::OnConsumerSendRtpPacket(RTC::Consumer* consumer, RTC::RtpPacket* packet)
 	{
+
+		std::cout << "=============== Transport::OnConsumerSendRtpPacket called ==============" << std::endl;
 		MS_TRACE();
 
 #ifdef MS_RTC_LOGGER_RTP
@@ -2536,11 +2539,14 @@ namespace RTC
 				  }
 			  });
 
+			std::cout << "=============== Transport::OnConsumerSendRtpPacket calling SendRtpPacket(inside if () ==============" << std::endl;
+
 			SendRtpPacket(consumer, packet, cb);
 #endif
 		}
 		else
 		{
+			std::cout << "=============== Transport::OnConsumerSendRtpPacket calling SendRtpPacket(inside else) ==============" << std::endl;
 			SendRtpPacket(consumer, packet);
 		}
 

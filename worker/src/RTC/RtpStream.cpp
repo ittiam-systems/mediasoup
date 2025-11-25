@@ -4,6 +4,7 @@
 #include "RTC/RtpStream.hpp"
 #include "Logger.hpp"
 #include "RTC/SeqManager.hpp"
+#include <iostream>
 
 namespace RTC
 {
@@ -141,6 +142,9 @@ namespace RTC
 			  "invalid packet [ssrc:%" PRIu32 ", seq:%" PRIu16 "]",
 			  packet->GetSsrc(),
 			  packet->GetSequenceNumber());
+
+			std::cout << "Invalid packet [ssrc:" << packet->GetSsrc()
+			          << ", seq:" << packet->GetSequenceNumber() << "]" << std::endl;
 
 			return false;
 		}

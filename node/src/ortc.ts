@@ -896,6 +896,44 @@ function matchCodecs(
 			break;
 		}
 
+
+		case 'video/h265':
+		case 'video/hevc': {
+
+		console.log("H265/HEVC case reached for matchCodecs");
+
+		if (strict) {
+			const aPacketizationMode = aCodec.parameters['packetization-mode'] || 0;
+			const bPacketizationMode = bCodec.parameters['packetization-mode'] || 0;
+
+			if (aPacketizationMode !== bPacketizationMode)
+			return false;
+
+			// Compare H.265 profile/tier/level parameters
+			const sameProfile =
+			(aCodec.parameters['profile-space'] === bCodec.parameters['profile-space']) &&
+			(aCodec.parameters['profile-id'] === bCodec.parameters['profile-id']) &&
+			(aCodec.parameters['tier-flag'] === bCodec.parameters['tier-flag']);
+
+			if (!sameProfile)
+			return false;
+
+			// Select the lower of the two levels
+			const aLevel = aCodec.parameters['level-id'] || 120;
+			const bLevel = bCodec.parameters['level-id'] || 120;
+			const selectedLevel = Math.min(aLevel, bLevel);
+
+			if (modify)
+			aCodec.parameters['level-id'] = selectedLevel;
+
+			console.log('H.265/HEVC selected level-id:', selectedLevel);
+		}
+
+		break;
+		}
+
+
+
 		case 'video/vp9': {
 			if (strict) {
 				const aProfileId = aCodec.parameters['profile-id'] || 0;

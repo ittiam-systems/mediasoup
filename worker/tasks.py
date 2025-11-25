@@ -68,7 +68,7 @@ DOCKER = os.getenv('DOCKER') or 'docker';
 # pty=True in ctx.run() is not available on Windows so if stdout is not a TTY
 # let's assume PTY is not supported. Related issue in invoke project:
 # https://github.com/pyinvoke/invoke/issues/561
-PTY_SUPPORTED = sys.stdout.isatty();
+PTY_SUPPORTED = False;
 # Use sh (widely supported, more than bash) if not in Windows.
 SHELL = '/bin/sh' if not os.name == 'nt' else None;
 
@@ -581,7 +581,7 @@ def docker_run(ctx):
         ctx.run(
             f'"{DOCKER}" run --name=mediasoupDocker -it --rm --privileged --cap-add SYS_PTRACE -v "{WORKER_DIR}/../:/mediasoup" mediasoup/docker:latest',
             echo=True,
-            pty=True, # NOTE: Needed to enter the terminal of the Docker image.
+            pty=False, # NOTE: Needed to enter the terminal of the Docker image.
             shell=SHELL
         );
 
@@ -618,6 +618,6 @@ def docker_alpine_run(ctx):
         ctx.run(
             f'"{DOCKER}" run --name=mediasoupDockerAlpine -it --rm --privileged --cap-add SYS_PTRACE -v "{WORKER_DIR}/../:/mediasoup" mediasoup/docker-alpine:latest',
             echo=True,
-            pty=True, # NOTE: Needed to enter the terminal of the Docker image.
+            pty=False, # NOTE: Needed to enter the terminal of the Docker image.
             shell=SHELL
         );

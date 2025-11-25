@@ -8,6 +8,7 @@
 #include "Utils.hpp"
 #include "RTC/Codecs/Tools.hpp"
 #include "RTC/SimpleConsumer.hpp"
+#include <iostream>
 
 namespace RTC
 {
@@ -27,6 +28,7 @@ namespace RTC
 		if (this->consumableRtpEncodings.size() != 1u)
 		{
 			MS_THROW_TYPE_ERROR("invalid consumableRtpEncodings with size != 1");
+			std::cout << "=============== SimpleConsumer::SimpleConsumer invalid consumableRtpEncodings with size != 1 ==============" << std::endl;
 		}
 
 		auto& encoding         = this->rtpParameters.encodings[0];
@@ -329,6 +331,7 @@ namespace RTC
 		// in the corresponding Producer.
 		if (!this->supportedCodecPayloadTypes[payloadType])
 		{
+			std::cout<<"payload type not supported [payloadType:"<< (int)payloadType <<"]"<<std::endl;
 			MS_DEBUG_DEV("payload type not supported [payloadType:%" PRIu8 "]", payloadType);
 
 #ifdef MS_RTC_LOGGER_RTP
@@ -343,6 +346,7 @@ namespace RTC
 		// Process the payload if needed. Drop packet if necessary.
 		if (this->encodingContext && !packet->ProcessPayload(this->encodingContext.get(), marker))
 		{
+			std::cout<<"packet dropped by codec processing [ssrc:"<< packet->GetSsrc() <<", seq:"<< packet->GetSequenceNumber() <<", ts:"<< packet->GetTimestamp() <<"]"<<std::endl;
 			MS_DEBUG_DEV(
 			  "discarding packet [ssrc:%" PRIu32 ", seq:%" PRIu16 ", ts:%" PRIu32 "]",
 			  packet->GetSsrc(),
@@ -366,6 +370,8 @@ namespace RTC
 			packet->logger.Dropped(RtcLogger::RtpPacket::DropReason::NOT_A_KEYFRAME);
 #endif
 
+			std::cout<<"packet dropped, not a key frame [ssrc:"<< packet->GetSsrc() <<", seq:"<< packet->GetSequenceNumber() <<", ts:"<< packet->GetTimestamp() <<"]"<<std::endl;
+
 			return;
 		}
 
@@ -377,6 +383,7 @@ namespace RTC
 #ifdef MS_RTC_LOGGER_RTP
 			packet->logger.Dropped(RtcLogger::RtpPacket::DropReason::EMPTY_PAYLOAD);
 #endif
+			std::cout<<"packet dropped, empty payload [ssrc:"<< packet->GetSsrc() <<", seq:"<< packet->GetSequenceNumber() <<", ts:"<< packet->GetTimestamp() <<"]"<<std::endl;
 
 			return;
 		}
@@ -390,6 +397,7 @@ namespace RTC
 			if (packet->IsKeyFrame())
 			{
 				MS_DEBUG_TAG(rtp, "sync key frame received");
+				std::cout<<"packet->IsKeyFrame()=true, sync key frame received [ssrc:"<< packet->GetSsrc() <<", seq:"<< packet->GetSequenceNumber() <<", ts:"<< packet->GetTimestamp() <<"]"<<std::endl;
 			}
 
 			this->rtpSeqManager->Sync(packet->GetSequenceNumber() - 1);

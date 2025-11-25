@@ -2,6 +2,7 @@
 #define MS_RTC_CODECS_TOOLS_HPP
 
 #include "common.hpp"
+#include "RTC/Codecs/H265.hpp"
 #include "RTC/Codecs/H264.hpp"
 #include "RTC/Codecs/H264_SVC.hpp"
 #include "RTC/Codecs/Opus.hpp"
@@ -28,6 +29,7 @@ namespace RTC
 						{
 							case RTC::RtpCodecMimeType::Subtype::VP8:
 							case RTC::RtpCodecMimeType::Subtype::VP9:
+							case RTC::RtpCodecMimeType::Subtype::H265:
 							case RTC::RtpCodecMimeType::Subtype::H264:
 							case RTC::RtpCodecMimeType::Subtype::H264_SVC:
 								return true;
@@ -61,6 +63,13 @@ namespace RTC
 							case RTC::RtpCodecMimeType::Subtype::VP9:
 							{
 								RTC::Codecs::VP9::ProcessRtpPacket(packet);
+
+								break;
+							}
+
+							case RTC::RtpCodecMimeType::Subtype::H265:
+							{
+								RTC::Codecs::H265::ProcessRtpPacket(packet);
 
 								break;
 							}
@@ -120,6 +129,7 @@ namespace RTC
 								switch (mimeType.subtype)
 								{
 									case RTC::RtpCodecMimeType::Subtype::VP8:
+									case RTC::RtpCodecMimeType::Subtype::H265:
 									case RTC::RtpCodecMimeType::Subtype::H264:
 										return true;
 									default:
@@ -177,6 +187,8 @@ namespace RTC
 								return new RTC::Codecs::VP8::EncodingContext(params);
 							case RTC::RtpCodecMimeType::Subtype::VP9:
 								return new RTC::Codecs::VP9::EncodingContext(params);
+							case RTC::RtpCodecMimeType::Subtype::H265:
+								return new RTC::Codecs::H265::EncodingContext(params);
 							case RTC::RtpCodecMimeType::Subtype::H264:
 								return new RTC::Codecs::H264::EncodingContext(params);
 							case RTC::RtpCodecMimeType::Subtype::H264_SVC:

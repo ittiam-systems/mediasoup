@@ -8,6 +8,7 @@
 #include "RTC/UdpSocket.hpp"
 #include <flatbuffers/flatbuffers.h>
 #include <string>
+#include <iostream>
 
 namespace RTC
 {
@@ -77,8 +78,10 @@ namespace RTC
 
 		void Send(const uint8_t* data, size_t len, RTC::TransportTuple::onSendCallback* cb = nullptr)
 		{
+			std::cout << "=============== TransportTuple::Send called ==============" << std::endl;
 			if (this->protocol == Protocol::UDP)
 			{
+				std::cout << "=============== TransportTuple::Send using UDP ==============" << std::endl;
 				this->udpSocket->Send(data, len, this->udpRemoteAddr, cb);
 			}
 			else
