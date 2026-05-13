@@ -143,8 +143,6 @@ namespace RTC
 			  packet->GetSsrc(),
 			  packet->GetSequenceNumber());
 
-			std::cout << "Invalid packet [ssrc:" << packet->GetSsrc()
-			          << ", seq:" << packet->GetSequenceNumber() << "]" << std::endl;
 
 			return false;
 		}

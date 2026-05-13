@@ -735,7 +735,6 @@ namespace RTC
 	void WebRtcTransport::SendRtpPacket(
 	  RTC::Consumer* /*consumer*/, RTC::RtpPacket* packet, RTC::Transport::onSendCallback* cb)
 	{
-		std::cout << "=============== WebRtcTransport::SendRtpPacket called ==============" << std::endl;
 		MS_TRACE();
 
 		if (!IsConnected())
@@ -752,7 +751,6 @@ namespace RTC
 		// Ensure there is sending SRTP session.
 		if (!this->srtpSendSession)
 		{
-			std::cout << "=============== WebRtcTransport::SendRtpPacket no srtpSendSession ==============" << std::endl;
 			MS_WARN_DEV("ignoring RTP packet due to non sending SRTP session");
 
 			if (cb)
@@ -982,15 +980,6 @@ namespace RTC
 	  RTC::TransportTuple* tuple, const uint8_t* data, size_t len)
 	{
 		MS_TRACE();
-
-
-		// std::cout<<"===================== WebRtcTransport::OnRtpDataReceived() Size="<<len<<" ============="<<std::endl;
-		// 	for (int i = 0; i < 3; i++) {
-		// 		uint8_t byte = data[i];
-		// 		std::bitset<8> bits(byte); // Converts to 8-bit binary
-		// 		std::cout << bits << " ";
-		// 	}
-	    // std::cout<<"\n=================================="<<std::endl;
 
 		// Ensure DTLS is connected.
 		if (this->dtlsTransport->GetState() != RTC::DtlsTransport::DtlsState::CONNECTED)

@@ -15,7 +15,6 @@ namespace RTC
 		H264::PayloadDescriptor* H264::Parse(
 		  const uint8_t* data, size_t len, RTC::RtpPacket::FrameMarking* frameMarking, uint8_t frameMarkingLen)
 		{
-			std::cout << "H264::Parse() called.........." << std::endl;
 			MS_TRACE();
 
 			if (len < 2)
@@ -138,8 +137,6 @@ namespace RTC
 		void H264::ProcessRtpPacket(RTC::RtpPacket* packet)
 		{
 			MS_TRACE();
-
-			std::cout << "H264::ProcessRtpPacket() called.........." << std::endl;
 
 			auto* data = packet->GetPayload();
 			auto len   = packet->GetPayloadLength();

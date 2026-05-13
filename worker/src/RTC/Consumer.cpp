@@ -28,7 +28,6 @@ namespace RTC
 
 		if (this->rtpParameters.encodings.empty())
 		{
-			std::cout << "=============== Consumer::Consumer empty rtpParameters.encodings ==============" << std::endl;
 			MS_THROW_TYPE_ERROR("empty rtpParameters.encodings");
 		}
 
@@ -37,19 +36,16 @@ namespace RTC
 		{
 			if (encoding.ssrc == 0)
 			{
-				std::cout << "=============== Consumer::Consumer invalid encoding in rtpParameters (missing ssrc) ==============" << std::endl;
 				MS_THROW_TYPE_ERROR("invalid encoding in rtpParameters (missing ssrc)");
 			}
 			else if (encoding.hasRtx && encoding.rtx.ssrc == 0)
 			{
-				std::cout << "=============== Consumer::Consumer invalid encoding in rtpParameters (missing rtx.ssrc) ==============" << std::endl;
 				MS_THROW_TYPE_ERROR("invalid encoding in rtpParameters (missing rtx.ssrc)");
 			}
 		}
 
 		if (data->consumableRtpEncodings()->size() == 0)
 		{
-			std::cout << "=============== Consumer::Consumer empty consumableRtpEncodings ==============" << std::endl;
 			MS_THROW_TYPE_ERROR("empty consumableRtpEncodings");
 		}
 

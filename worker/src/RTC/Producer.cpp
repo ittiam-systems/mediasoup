@@ -57,7 +57,6 @@ namespace RTC
 
 		if (!RTC::Codecs::Tools::IsValidTypeForCodec(this->type, mediaCodec->mimeType))
 		{
-			std::cout << "=============== Producer::Producer codec not supported for " << RTC::RtpParameters::GetTypeString(this->type).c_str() << " ==============" << std::endl;
 			MS_THROW_TYPE_ERROR(
 			  "%s codec not supported for %s",
 			  mediaCodec->mimeType.ToString().c_str(),
@@ -214,7 +213,6 @@ namespace RTC
 		// Create a KeyFrameRequestManager.
 		if (this->kind == RTC::Media::Kind::VIDEO)
 		{
-			std::cout<<"keyFrameRequestDelay "<<data->keyFrameRequestDelay()<<std::endl;
 			auto keyFrameRequestDelay = data->keyFrameRequestDelay();
 
 			this->keyFrameRequestManager = new RTC::KeyFrameRequestManager(this, keyFrameRequestDelay);

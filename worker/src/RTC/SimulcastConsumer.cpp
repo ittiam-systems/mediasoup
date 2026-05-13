@@ -29,8 +29,6 @@ namespace RTC
 	  : RTC::Consumer::Consumer(
 	      shared, id, producerId, listener, data, RTC::RtpParameters::Type::SIMULCAST)
 	{
-
-		std::cout << "=============== SimulcastConsumer::SimulcastConsumer called ==============" << std::endl;
 		MS_TRACE();
 
 		// We allow a single encoding in simulcast (so we can enable temporal layers
@@ -44,7 +42,6 @@ namespace RTC
 		if (encoding.spatialLayers != this->consumableRtpEncodings.size())
 		{
 			MS_THROW_TYPE_ERROR("encoding.spatialLayers does not match number of consumableRtpEncodings");
-			std::cout << "=============== SimulcastConsumer::SimulcastConsumer encoding.spatialLayers does not match number of consumableRtpEncodings ==============" << std::endl;
 		}
 
 		// Fill mapMappedSsrcSpatialLayer.
@@ -101,7 +98,6 @@ namespace RTC
 		{
 			MS_THROW_TYPE_ERROR(
 			  "%s codec not supported for simulcast", mediaCodec->mimeType.ToString().c_str());
-			  std::cout << "=============== SimulcastConsumer::SimulcastConsumer codec not supported for simulcast ==============" << std::endl;
 		}
 
 		// Let's chosee an initial output seq number between 1000 and 32768 to avoid

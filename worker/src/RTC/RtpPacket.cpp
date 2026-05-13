@@ -123,27 +123,6 @@ namespace RTC
 		           payloadLength + size_t{ payloadPadding },
 		  "packet's computed size does not match received size");
 
-
-		std::cout<<"===================== RtpPacket::Parse() Size="<<payloadLength<<" ============="<<std::endl;
-			for (int i = 0; i < 3; i++) {
-				uint8_t byte = data[i];
-				std::bitset<8> bits(byte); // Converts to 8-bit binary
-				std::cout << bits << " ";
-			}
-	    std::cout<<"\n=================================="<<std::endl;
-
-		const uint8_t* nal = payload;
-
-		const uint8_t nalType = (nal[0] >> 1) & 0x3F;
-
-
-		std::cout <<"============ RtpPacket::Parse() =====================\n"
-				    << "[NAL] nalType=" << (int)nalType
-					<< " headerBytes=" << std::hex
-					<< (int)data[0] << " " << (int)data[1]
-					<< std::dec <<"\n=============================================================" <<std::endl;
-
-
 		return new RtpPacket(header, headerExtension, payload, payloadLength, payloadPadding, len);
 	}
 

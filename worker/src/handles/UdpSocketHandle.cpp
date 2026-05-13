@@ -123,7 +123,6 @@ void UdpSocketHandle::Dump() const
 void UdpSocketHandle::Send(
   const uint8_t* data, size_t len, const struct sockaddr* addr, UdpSocketHandle::onSendCallback* cb)
 {
-	std::cout << "=============== UdpSocketHandle::Send called ==============" << std::endl;
 	MS_TRACE();
 
 	if (this->closed)
@@ -223,7 +222,6 @@ send_libuv:
 
 	buffer = uv_buf_init(reinterpret_cast<char*>(sendData->store), len);
 
-	std::cout << "=============== UdpSocketHandle::Send calling uv_udp_send() ==============" << std::endl;
 	const int err = uv_udp_send(
 	  &sendData->req, this->uvHandle, &buffer, 1, addr, static_cast<uv_udp_send_cb>(onSend));
 
@@ -232,7 +230,6 @@ send_libuv:
 		// NOTE: uv_udp_send() returns error if a wrong INET family is given
 		// (IPv6 destination on a IPv4 binded socket), so be ready.
 		MS_WARN_DEV("uv_udp_send() failed: %s", uv_strerror(err));
-		std::cout << "=============== UdpSocketHandle::Send uv_udp_send() failed ==============" << std::endl;
 
 		if (cb)
 		{

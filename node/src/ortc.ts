@@ -18,6 +18,11 @@ import { SctpStreamParameters } from './SctpParameters';
 import * as utils from './utils';
 import { UnsupportedError } from './errors';
 import * as FbsRtpParameters from './fbs/rtp-parameters';
+import { c } from 'tar';
+import { Logger } from './Logger';
+
+const logger = new Logger('Transport');
+
 
 export type RtpMapping = {
 	codecs: {
@@ -570,6 +575,10 @@ export function getConsumerRtpParameters({
 		rtcp: consumableRtpParameters.rtcp,
 	};
 
+	logger.debug(`getConsumerRtpParameters::consumer rtpCapabilities: ${JSON.stringify(remoteRtpCapabilities)}`);
+
+	logger.debug(`getConsumerRtpParameters::producer rtpParameters: ${JSON.stringify(consumableRtpParameters)}`);
+
 	for (const capCodec of remoteRtpCapabilities.codecs!) {
 		validateRtpCodecCapability(capCodec);
 	}
@@ -624,6 +633,13 @@ export function getConsumerRtpParameters({
 		consumerParams.codecs.length === 0 ||
 		isRtxCodec(consumerParams.codecs[0])
 	) {
+		if(consumerParams.codecs.length === 0){
+			logger.debug("getConsumerRtpParameters::No codecs available in consumerParams.codecs");
+		}
+		else if (isRtxCodec(consumerParams.codecs[0])){
+			logger.debug(`getConsumerRtpParameters::First codec in consumerParams.codecs is RTX codec in: ${JSON.stringify(consumerParams.codecs)}`);
+		}
+
 		throw new UnsupportedError('no compatible media codecs');
 	}
 
@@ -870,6 +886,7 @@ function matchCodecs(
 				}
 
 				if (!h264.isSameProfile(aCodec.parameters, bCodec.parameters)) {
+					logger.debug(`H264 profile mismatch: ${JSON.stringify(aCodec.parameters)}, ${JSON.stringify(bCodec.parameters)}`);
 					return false;
 				}
 
@@ -880,6 +897,7 @@ function matchCodecs(
 						aCodec.parameters,
 						bCodec.parameters
 					);
+					logger.debug(`H264 selected profile-level-id: ${selectedProfileLevelId}`);
 				} catch (error) {
 					return false;
 				}
@@ -887,8 +905,10 @@ function matchCodecs(
 				if (modify) {
 					if (selectedProfileLevelId) {
 						aCodec.parameters['profile-level-id'] = selectedProfileLevelId;
+						logger.debug(`H264 modified profile-level-id: ${aCodec.parameters['profile-level-id']}`);
 					} else {
 						delete aCodec.parameters['profile-level-id'];
+						logger.debug(`H264 removed profile-level-id: ${aCodec.parameters['profile-level-id']}`);
 					}
 				}
 			}
@@ -900,7 +920,7 @@ function matchCodecs(
 		case 'video/h265':
 		case 'video/hevc': {
 
-		console.log("H265/HEVC case reached for matchCodecs");
+		logger.debug("H265/HEVC case reached for matchCodecs");
 
 		if (strict) {
 			const aPacketizationMode = aCodec.parameters['packetization-mode'] || 0;

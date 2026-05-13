@@ -2451,8 +2451,6 @@ namespace RTC
 
 	inline void Transport::OnConsumerSendRtpPacket(RTC::Consumer* consumer, RTC::RtpPacket* packet)
 	{
-
-		std::cout << "=============== Transport::OnConsumerSendRtpPacket called ==============" << std::endl;
 		MS_TRACE();
 
 #ifdef MS_RTC_LOGGER_RTP
@@ -2539,14 +2537,11 @@ namespace RTC
 				  }
 			  });
 
-			std::cout << "=============== Transport::OnConsumerSendRtpPacket calling SendRtpPacket(inside if () ==============" << std::endl;
-
 			SendRtpPacket(consumer, packet, cb);
 #endif
 		}
 		else
 		{
-			std::cout << "=============== Transport::OnConsumerSendRtpPacket calling SendRtpPacket(inside else) ==============" << std::endl;
 			SendRtpPacket(consumer, packet);
 		}
 

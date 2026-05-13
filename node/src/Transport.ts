@@ -876,9 +876,12 @@ export abstract class Transport<
 			throw new TypeError('if given, mid must be non empty string');
 		}
 
+		logger.debug(`Consumer rtpCapabilities inside consume(): ${JSON.stringify(rtpCapabilities)}`);
+
 		// Clone given RTP capabilities to not modify input data.
 		const clonedRtpCapabilities = utils.clone<RtpCapabilities>(rtpCapabilities);
 
+		logger.debug(`Cloned rtpCapabilities inside consume(): ${JSON.stringify(clonedRtpCapabilities)}`);
 		// This may throw.
 		ortc.validateRtpCapabilities(clonedRtpCapabilities);
 
