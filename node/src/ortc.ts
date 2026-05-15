@@ -923,6 +923,10 @@ function matchCodecs(
 		logger.debug("H265/HEVC case reached for matchCodecs");
 
 		if (strict) {
+
+			// Avoid strict matching for H265, since the specific profile/tier/level parameters are not relevant for interoperability and may cause unnecessary incompatibilities. 
+            // Just ensure that both codecs have the same packetization mode (if any).
+
 			const aPacketizationMode = aCodec.parameters['packetization-mode'] || 0;
 			const bPacketizationMode = bCodec.parameters['packetization-mode'] || 0;
 
@@ -930,23 +934,23 @@ function matchCodecs(
 			return false;
 
 			// Compare H.265 profile/tier/level parameters
-			const sameProfile =
-			(aCodec.parameters['profile-space'] === bCodec.parameters['profile-space']) &&
-			(aCodec.parameters['profile-id'] === bCodec.parameters['profile-id']) &&
-			(aCodec.parameters['tier-flag'] === bCodec.parameters['tier-flag']);
+			// const sameProfile =
+			// (aCodec.parameters['profile-space'] === bCodec.parameters['profile-space']) &&
+			// (aCodec.parameters['profile-id'] === bCodec.parameters['profile-id']) &&
+			// (aCodec.parameters['tier-flag'] === bCodec.parameters['tier-flag']);
 
-			if (!sameProfile)
-			return false;
+			// if (!sameProfile)
+			// return false;
 
-			// Select the lower of the two levels
-			const aLevel = aCodec.parameters['level-id'] || 120;
-			const bLevel = bCodec.parameters['level-id'] || 120;
-			const selectedLevel = Math.min(aLevel, bLevel);
+			// // Select the lower of the two levels
+			// const aLevel = aCodec.parameters['level-id'] || 120;
+			// const bLevel = bCodec.parameters['level-id'] || 120;
+			// const selectedLevel = Math.min(aLevel, bLevel);
 
-			if (modify)
-			aCodec.parameters['level-id'] = selectedLevel;
+			// if (modify)
+			// aCodec.parameters['level-id'] = selectedLevel;
 
-			console.log('H.265/HEVC selected level-id:', selectedLevel);
+			// console.log('H.265/HEVC selected level-id:', selectedLevel);
 		}
 
 		break;
